@@ -4,8 +4,8 @@ import matplotlib.pyplot as plt
 import statistics as stats
 import glob
 
-label = ""
-nombrecsv = ""
+label = "Resting"
+nombrecsv = "restingCrack"
 tamanowindow = 125
 avancewindow= 63
 
@@ -73,10 +73,10 @@ for currentfile in file_list:
             dfB=datosBp[sl:sr]
             dfC=datosCp[sl:sr]
             dfD=datosDp[sl:sr]
-            dfA=np.abs(np.hann(np.fft.fft(dfA)))**2
-            dfB=np.abs(np.hann(np.fft.fft(dfB)))**2
-            dfC=np.abs(np.hann(np.fft.fft(dfC)))**2
-            dfD=np.abs(np.hann(np.fft.fft(dfD)))**2
+            dfA=np.abs(np.fft.fft(dfA))**2
+            dfB=np.abs(np.fft.fft(dfB))**2
+            dfC=np.abs(np.fft.fft(dfC))**2
+            dfD=np.abs(np.fft.fft(dfD))**2
             ThetaA.append(np.sum(dfA[(Hz>=4) & (Hz<8)]))
             ThetaB.append(np.sum(dfB[(Hz>=4) & (Hz<8)]))
             ThetaC.append(np.sum(dfC[(Hz>=4) & (Hz<8)]))
